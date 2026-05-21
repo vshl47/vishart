@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — E-Commerce Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0a0a;
+  --white:#fafaf8;
+  --accent:#FF5C2B;
+  --accent2:#FFD166;
+  --mid:#1a1a1a;
+  --muted:#6b6b6b;
+  --card:#141414;
+  --border:rgba(255,255,255,0.08);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;line-height:1.6;overflow-x:hidden}
+
+nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;border-bottom:1px solid var(--border);background:rgba(10,10,10,0.85);backdrop-filter:blur(12px)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:-0.02em;color:var(--white)}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.9rem;font-weight:400;transition:color 0.2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{background:var(--accent);color:var(--white);border:none;padding:0.5rem 1.2rem;border-radius:40px;font-size:0.85rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:none;transition:opacity 0.2s}
+.nav-cta:hover{opacity:0.85}
+
+.hero{min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,92,43,0.12) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 80% 80%,rgba(255,209,102,0.07) 0%,transparent 60%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(255,92,43,0.12);border:1px solid rgba(255,92,43,0.3);border-radius:40px;padding:0.35rem 1rem;font-size:0.8rem;color:var(--accent);margin-bottom:1.5rem;font-weight:500}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+h1{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,7vw,5.5rem);font-weight:800;line-height:1.0;letter-spacing:-0.03em;margin-bottom:1.5rem}
+h1 .line2{color:var(--accent)}
+.hero-sub{font-size:1.1rem;color:rgba(255,255,255,0.55);max-width:520px;margin:0 auto 2.5rem;font-weight:300;line-height:1.7}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--accent);color:var(--white);border:none;padding:0.85rem 2rem;border-radius:40px;font-size:0.95rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:none;transition:transform 0.2s,opacity 0.2s;display:inline-block}
+.btn-primary:hover{transform:translateY(-2px);opacity:0.9}
+.btn-ghost{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.2);padding:0.85rem 2rem;border-radius:40px;font-size:0.95rem;font-weight:400;cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:none;transition:border-color 0.2s;display:inline-block}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.5)}
+.hero-stats{display:flex;gap:3rem;justify-content:center;margin-top:4rem;padding-top:3rem;border-top:1px solid var(--border);flex-wrap:wrap}
+.stat{text-align:center}
+.stat-num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--white)}
+.stat-num span{color:var(--accent)}
+.stat-label{font-size:0.8rem;color:var(--muted);margin-top:0.2rem}
+
+section{padding:5rem 2rem;max-width:1100px;margin:0 auto}
+.section-tag{font-size:0.75rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3vw,2.8rem);font-weight:700;letter-spacing:-0.02em;margin-bottom:0.75rem}
+.section-sub{color:rgba(255,255,255,0.5);font-size:1rem;max-width:480px;line-height:1.7}
+
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:2.5rem}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;transition:border-color 0.2s,transform 0.2s}
+.skill-card:hover{border-color:rgba(255,92,43,0.3);transform:translateY(-3px)}
+.skill-icon{font-size:1.8rem;margin-bottom:1rem}
+.skill-name{font-family:'Syne',sans-serif;font-size:1rem;font-weight:600;margin-bottom:0.4rem}
+.skill-desc{font-size:0.82rem;color:var(--muted);line-height:1.5}
+
+.portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:2.5rem}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;cursor:pointer;transition:transform 0.25s,border-color 0.25s}
+.project-card:hover{transform:translateY(-5px);border-color:rgba(255,92,43,0.25)}
+.project-thumb{height:200px;display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative;overflow:hidden}
+.p1{background:linear-gradient(135deg,#1a0f0a 0%,#3d1a0e 100%)}
+.p2{background:linear-gradient(135deg,#0a1220 0%,#0e2d4a 100%)}
+.p3{background:linear-gradient(135deg,#0e1a0e 0%,#1a3d1a 100%)}
+.project-tag-pill{position:absolute;top:1rem;left:1rem;background:rgba(255,92,43,0.15);border:1px solid rgba(255,92,43,0.3);border-radius:40px;padding:0.25rem 0.75rem;font-size:0.72rem;color:var(--accent);font-weight:500}
+.project-body{padding:1.25rem}
+.project-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:0.4rem}
+.project-desc{font-size:0.85rem;color:rgba(255,255,255,0.5);line-height:1.5;margin-bottom:1rem}
+.project-metrics{display:flex;gap:1rem}
+.metric{display:flex;flex-direction:column}
+.metric-val{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--accent)}
+.metric-key{font-size:0.7rem;color:var(--muted)}
+
+.process-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:2.5rem;counter-reset:steps}
+.step{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;position:relative;counter-increment:steps}
+.step::before{content:counter(steps,decimal-leading-zero);font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:800;color:rgba(255,92,43,0.12);position:absolute;top:1rem;right:1rem;line-height:1}
+.step-title{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;margin-bottom:0.5rem;position:relative;z-index:1}
+.step-desc{font-size:0.82rem;color:var(--muted);line-height:1.5}
+
+.contact-section{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:3rem;text-align:center;margin-top:2rem}
+.contact-title{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;margin-bottom:0.75rem;letter-spacing:-0.02em}
+.contact-sub{color:rgba(255,255,255,0.5);margin-bottom:2rem;font-size:0.95rem}
+.contact-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.contact-pill{display:flex;align-items:center;gap:0.5rem;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:40px;padding:0.65rem 1.25rem;font-size:0.9rem;color:rgba(255,255,255,0.7);text-decoration:none;transition:border-color 0.2s,color 0.2s}
+.contact-pill:hover{border-color:rgba(255,92,43,0.4);color:var(--white)}
+
+footer{border-top:1px solid var(--border);padding:2rem;text-align:center;color:var(--muted);font-size:0.82rem;max-width:1100px;margin:0 auto}
+.divider{border:none;border-top:1px solid var(--border);margin:0}
+.available-badge{display:inline-flex;align-items:center;gap:0.4rem;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.25);border-radius:40px;padding:0.3rem 0.9rem;font-size:0.78rem;color:#4ade80;margin-top:0.75rem}
+.available-dot{width:6px;height:6px;background:#4ade80;border-radius:50%;animation:pulse 2s infinite}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">YK<span>.</span>Design</div>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#process">Process</a>
+    <a href="#about">About</a>
+  </div>
+  <a class="nav-cta" href="#contact">Hire Me</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-badge">
+    Available for freelance projects
+  </div>
+  <h1>
+    Designs That<br>
+    <span class="line2">Sell Products.</span>
+  </h1>
+  <p class="hero-sub">E-commerce graphic designer specializing in Amazon listings, A+ content, and high-converting product creatives for brands that want to grow.</p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="#work">View My Work</a>
+    <a class="btn-ghost" href="#contact">Get in Touch</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">12<span>+</span></div>
+      <div class="stat-label">Projects Completed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3<span>+</span></div>
+      <div class="stat-label">Brands Served</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">CTR<span>↑</span></div>
+      <div class="stat-label">Always the Goal</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<section id="skills">
+  <div class="section-tag">What I Do</div>
+  <h2 class="section-title">Built for E-Commerce</h2>
+  <p class="section-sub">Every skill I have is focused on one outcome — making your product sell more.</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🛒</div>
+      <div class="skill-name">Amazon Listings</div>
+      <div class="skill-desc">Hero images, infographics, and lifestyle shots designed to stop the scroll and earn the click.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⭐</div>
+      <div class="skill-name">A+ Content</div>
+      <div class="skill-desc">Rich, branded A+ modules that tell your product's story and reduce buyer hesitation.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📱</div>
+      <div class="skill-name">Social Media Ads</div>
+      <div class="skill-desc">Scroll-stopping creatives for Instagram, Facebook, and product ads that drive real engagement.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎯</div>
+      <div class="skill-name">Brand Consistency</div>
+      <div class="skill-desc">Cohesive visual identity across every touchpoint — from listing to packaging to ads.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="work">
+  <div class="section-tag">Portfolio</div>
+  <h2 class="section-title">Selected Work</h2>
+  <p class="section-sub">Real projects. Real results. Each one designed to perform, not just look good.</p>
+  <div class="portfolio-grid">
+    <div class="project-card">
+      <div class="project-thumb p1">
+        <span class="project-tag-pill">Amazon Listing</span>
+        🧴
+      </div>
+      <div class="project-body">
+        <div class="project-title">Skincare Brand — Main Image Redesign</div>
+        <div class="project-desc">Redesigned the hero image and infographic stack for a skincare brand to improve CTR on Amazon search results.</div>
+        <div class="project-metrics">
+          <div class="metric"><span class="metric-val">+34%</span><span class="metric-key">CTR Increase</span></div>
+          <div class="metric"><span class="metric-val">5 Images</span><span class="metric-key">Delivered</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb p2">
+        <span class="project-tag-pill">A+ Content</span>
+        🎧
+      </div>
+      <div class="project-body">
+        <div class="project-title">Tech Gadget — Full A+ Module</div>
+        <div class="project-desc">Designed a complete A+ content page for a wireless earphone brand — brand story, feature highlights, comparison chart.</div>
+        <div class="project-metrics">
+          <div class="metric"><span class="metric-val">6 Modules</span><span class="metric-key">Designed</span></div>
+          <div class="metric"><span class="metric-val">+21%</span><span class="metric-key">Conv. Rate</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb p3">
+        <span class="project-tag-pill">Social Media</span>
+        ☕
+      </div>
+      <div class="project-body">
+        <div class="project-title">Coffee Brand — Instagram Content</div>
+        <div class="project-desc">Monthly social media creatives for a premium coffee brand — product spotlights, reels thumbnails, and story ads.</div>
+        <div class="project-metrics">
+          <div class="metric"><span class="metric-val">20+</span><span class="metric-key">Creatives/Month</span></div>
+          <div class="metric"><span class="metric-val">3x</span><span class="metric-key">Engagement</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="process">
+  <div class="section-tag">My Process</div>
+  <h2 class="section-title">How I Work</h2>
+  <p class="section-sub">I don't just make it look good. I make it work. Here's how every project runs.</p>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-title">Product Research</div>
+      <div class="step-desc">I study your product, competitors, and target customer before touching any design tool.</div>
+    </div>
+    <div class="step">
+      <div class="step-title">Strategy & Brief</div>
+      <div class="step-desc">We align on the message, tone, and conversion goal before I start designing.</div>
+    </div>
+    <div class="step">
+      <div class="step-title">Design & Iterate</div>
+      <div class="step-desc">First draft, your feedback, refinements. Clean, fast communication throughout.</div>
+    </div>
+    <div class="step">
+      <div class="step-title">Deliver & Optimize</div>
+      <div class="step-desc">Final files in the right format, sized for every platform. No guesswork, no delays.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="about">
+  <div class="section-tag">About</div>
+  <h2 class="section-title">Why Me</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2rem;align-items:start">
+    <div>
+      <p style="color:rgba(255,255,255,0.65);line-height:1.8;margin-bottom:1rem;font-size:0.95rem">I'm a self-taught e-commerce designer who built my skills by doing — not just watching tutorials. I specialize in visuals that help Amazon and Flipkart sellers compete at the highest level.</p>
+      <p style="color:rgba(255,255,255,0.65);line-height:1.8;font-size:0.95rem">I understand that a beautiful design is worthless if it doesn't convert. Every choice I make — color, layout, copy placement — is tied to one goal: more sales for your brand.</p>
+      <div class="available-badge" style="margin-top:1.25rem">
+        <span class="available-dot"></span>
+        Open to new projects — starting [Month] [Year]
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0.75rem">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.25rem;display:flex;align-items:center;gap:1rem">
+        <span style="font-size:1.3rem">📐</span>
+        <div>
+          <div style="font-weight:500;font-size:0.9rem">Fundamentals-Focused</div>
+          <div style="font-size:0.78rem;color:var(--muted)">Typography, layout, color theory</div>
+        </div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.25rem;display:flex;align-items:center;gap:1rem">
+        <span style="font-size:1.3rem">📊</span>
+        <div>
+          <div style="font-weight:500;font-size:0.9rem">Data-Aware</div>
+          <div style="font-size:0.78rem;color:var(--muted)">Designing for CTR, not just aesthetics</div>
+        </div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.25rem;display:flex;align-items:center;gap:1rem">
+        <span style="font-size:1.3rem">⚡</span>
+        <div>
+          <div style="font-weight:500;font-size:0.9rem">Fast Turnaround</div>
+          <div style="font-size:0.78rem;color:var(--muted)">Efficient workflow, no unnecessary delays</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="contact" style="padding-bottom:5rem">
+  <div class="contact-section">
+    <div class="section-tag" style="text-align:center">Contact</div>
+    <div class="contact-title">Ready to Sell More?</div>
+    <p class="contact-sub">Tell me about your product. Let's build something that works.</p>
+    <div class="contact-actions">
+      <a class="contact-pill" href="mailto:your@email.com">📧 your@email.com</a>
+      <a class="contact-pill" href="https://wa.me/YOUR_NUMBER">💬 WhatsApp Me</a>
+      <a class="contact-pill" href="https://behance.net/YOUR_PROFILE">🎨 View on Behance</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & built by <strong>Your Name</strong> · E-Commerce Design Specialist · 2025</p>
+</footer>
+
+</body>
+</html>
